@@ -1,0 +1,19 @@
+{
+  "name": "bankstream-outbox-template-do-not-register",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "database.hostname": "REPLACE_WITH_ISOLATED_LAB_DATABASE_HOST",
+    "database.port": "5432",
+    "database.user": "REPLACE_WITH_REPLICATION_USER",
+    "database.password": "REPLACE_WITH_EXTERNAL_SECRET",
+    "database.dbname": "REPLACE_WITH_PAYMENT_DATABASE",
+    "topic.prefix": "bankstream_payment_cdc",
+    "plugin.name": "pgoutput",
+    "slot.name": "bankstream_outbox_slot",
+    "publication.name": "bankstream_outbox_publication",
+    "table.include.list": "public.outbox_event",
+    "transforms": "outbox",
+    "transforms.outbox.type": "io.debezium.transforms.outbox.EventRouter"
+  }
+}

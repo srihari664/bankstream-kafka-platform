@@ -1,0 +1,36 @@
+{
+    "type":  "record",
+    "name":  "PaymentCompleted",
+    "namespace":  "com.bankstream.contracts.draft",
+    "doc":  "Draft skeleton only; not registered or approved for production.",
+    "fields":  [
+                   {
+                       "name":  "eventId",
+                       "type":  {
+                                    "type":  "string",
+                                    "logicalType":  "uuid"
+                                }
+                   },
+                   {
+                       "name":  "correlationId",
+                       "type":  {
+                                    "type":  "string",
+                                    "logicalType":  "uuid"
+                                }
+                   },
+                   {
+                       "name":  "paymentId",
+                       "type":  {
+                                    "type":  "string",
+                                    "logicalType":  "uuid"
+                                }
+                   },
+                   {
+                       "name":  "occurredAt",
+                       "type":  {
+                                    "type":  "long",
+                                    "logicalType":  "timestamp-millis"
+                                }
+                   }
+               ]
+}

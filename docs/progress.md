@@ -30,10 +30,10 @@ Status key: DONE = acceptance gate passed; IN PROGRESS = some work completed but
 | 01 Foundation | IN PROGRESS | Finish compatibility evidence, profile restart checks, fresh-clone and acceptance checks. |
 | 02 Kafka fundamentals | IN PROGRESS (skeleton) | Isolated lab module/design added; producer/consumer, topic configuration and delivery/replay tests remain pending. |
 | 03 Payment and ledger | IN PROGRESS (skeleton) | Domain shapes and migration locations added; APIs, persistence, state transitions, idempotency and balanced posting remain unimplemented. |
-| 04 CDC and outbox | NOT STARTED | Logical replication, atomic outbox and CDC recovery tests. |
-| 05 Kafka Connect pipelines | NOT STARTED | Source/sink connectors, reporting and recovery tests. |
-| 06 Schema Registry and Avro | NOT STARTED | Contracts, compatibility gates and schema evolution. |
-| 07 Kafka Streams | NOT STARTED | Risk topology, event-time windows and state restoration. |
+| 04 CDC and outbox | IN PROGRESS (skeleton) | Preparing outbox and connector structure; logical replication, atomic writes and CDC recovery tests remain pending. |
+| 05 Kafka Connect pipelines | IN PROGRESS (skeleton) | Preparing reporting-sink template and inspection tooling; actual pipeline, plugins and recovery tests remain pending. |
+| 06 Schema Registry and Avro | IN PROGRESS (skeleton) | Preparing draft contracts; compatibility gates and schema evolution remain pending. |
+| 07 Kafka Streams | IN PROGRESS (skeleton) | Preparing risk-domain structure; actual topology, windows and restoration remain pending. |
 | 08 Reliability and financial correctness | NOT STARTED | Inbox, idempotency, retries, DLQ and crash tests. |
 | 09 Administration and security | NOT STARTED | Three-broker resilience, TLS/SASL/ACL and failure drills. |
 | 10 MirrorMaker 2 migration | NOT STARTED | Two-cluster replication, fenced cutover, reconciliation and rollback. |
@@ -86,24 +86,32 @@ Status: IN PROGRESS (skeleton only). Added payment and ledger domain records/enu
 - [ ] Complete milestone gate.
 
 ## 04 — Debezium CDC and transactional outbox
+
+Status: IN PROGRESS (skeleton only). Added a non-persisted `OutboxEvent` domain shape, unit test and explicitly incomplete PostgreSQL connector template with placeholders; no connector was registered and no database or replication settings were changed. The template parses as JSON but is not validated for registration. `build.ps1 -o -pl services/payment-service -am test` exited 0 with two unit tests passed; this does not demonstrate atomic writes, CDC or delivery. Database migrations, field mapping, logical replication, credentials, connector registration and all acceptance checks remain open.
 - [ ] Configure logical replication, Debezium, atomic payment/outbox writes and Outbox Event Router; isolate the earlier demo.
 - [ ] Add PostgreSQL raw CDC and MySQL binlog labs, safe registration/retention, least privilege and snapshot, offset, WAL and tombstone documentation.
 - [ ] Test insert/update/delete, rollback, committed events, connector/Kafka outages and restart; verify one financial effect after milestone 08.
 - [ ] Complete milestone gate.
 
 ## 05 — Kafka Connect distributed source/sink
+
+Status: IN PROGRESS (skeleton only). Added a deliberately incomplete Debezium JDBC reporting-sink template and read-only worker/plugin/connector inspection script under `infrastructure/kafka-connect`. JSON parsing passed; `inspect.ps1 -View plugins` and `-View connectors` exited 0 against the local worker. Plugin discovery reported `io.debezium.connector.jdbc.JdbcSinkConnector` version 3.2.4.Final and no registered connectors. Driver availability, connector validation, MySQL writes, keys, deletes, converters and recovery are unverified. No connector was registered and all existing milestone checklist items remain open.
 - [ ] Configure distributed workers, persistent internal topics, pinned plugins and converters; document plugin licenses.
 - [ ] Implement MySQL reporting sink with explicit transformation, keys, upsert/delete and visible errors; provide safe connector operations.
 - [ ] Test replication, duplicates, invalid records, database outage, restart, offsets and row/key reconciliation.
 - [ ] Complete milestone gate.
 
 ## 06 — Schema Registry and Avro
+
+Status: IN PROGRESS (draft skeleton only). Added five minimal Avro JSON schema files containing identity and timestamp fields. All five parsed as JSON and had the expected draft shape; Avro parsing, registry registration, compatibility and serialization were not tested. Business payloads, subject strategy, outbox encoding and migration remain open; the checklist below is unchanged.
 - [ ] Define required event contracts, subject strategy, serialization, outbox encoding and JSON-to-Avro migration.
 - [ ] Demonstrate compatibility modes and add CI compatibility checks.
 - [ ] Test schema evolution, reader/writer combinations, registry API, schema IDs and cross-cluster resolution.
 - [ ] Complete milestone gate.
 
 ## 07 — Kafka Streams
+
+Status: IN PROGRESS (skeleton only). Added risk rule identifiers and finding record, plus a basic enum test. `build.ps1 -o -pl services/risk-streams-service -am test` exited 0 with one unit test passed. There is no Kafka Streams topology, application, detection logic, event-time window or state store; all existing checklist items remain open.
 - [ ] Build synthetic risk topology with stream-table enrichment, grouping, windows, event time, grace, stable keys and currency separation.
 - [ ] Configure state stores, restoration and supported exactly-once processing; document side-effect and duplicate boundaries.
 - [ ] Test joins, missing references, window boundaries, lateness, duplicates, restoration and broker-backed transactions.
