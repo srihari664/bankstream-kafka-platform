@@ -14,7 +14,7 @@ $env:MAVEN_ARGS = ''
 $env:MAVEN_USER_HOME = Join-Path $local 'maven-wrapper'
 Push-Location $root
 try {
-    & mvn "-Dmaven.repo.local=$repo" --no-transfer-progress @args
+    & (Join-Path $root 'mvnw.cmd') "-Dmaven.repo.local=$repo" --no-transfer-progress @args
     exit $LASTEXITCODE
 } finally {
     Pop-Location

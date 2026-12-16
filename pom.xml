@@ -19,6 +19,7 @@
   <modules>
     <module>shared/event-contracts</module>
     <module>shared/common-observability</module>
+    <module>labs/kafka-fundamentals</module>
     <module>services/payment-service</module>
     <module>services/ledger-service</module>
     <module>services/risk-streams-service</module>

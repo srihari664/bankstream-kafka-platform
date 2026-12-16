@@ -15,9 +15,53 @@ The complete requirements and master test matrix are in `../BANKSTREAM_AGENT_BUI
 - [ ] Review security and failure recovery; record limitations, independent reproduction steps and teaching notes.
 - [ ] Update README and this tracker, propose a commit and stop for review. No commit, remote, push, release, paid service or cloud provisioning without explicit permission.
 
-Each milestone below starts **NOT STARTED**. Dependencies are sequential except optional milestone 15. Check off work only when completed and supported by evidence.
+## Skeleton-first structure pass
+
+- [x] Add an isolated Maven module and design notes for the milestone 02 lab; Maven reactor validation passed.
+- [x] Add clearly labelled purpose/status README files to existing service, shared, infrastructure, automation, observability, testing, documentation and CI directories so their intended placement is visible and retained by Git.
+- [ ] Implement and validate the actual milestone features below. Directory README files are organizational skeletons only; they are not code, functional implementations or completed acceptance tests. Existing milestone checklist items remain unchanged.
+
+## Current milestone overview
+
+Status key: DONE = acceptance gate passed; IN PROGRESS = some work completed but gate not passed; NOT STARTED = milestone implementation has not begun. BLOCKED describes a specific unresolved task, not a passed result. Historical evidence below is chronological and can be superseded by later entries.
+
+| Milestone | Status | Next work |
+|---|---|---|
+| 01 Foundation | IN PROGRESS | Finish compatibility evidence, profile restart checks, fresh-clone and acceptance checks. |
+| 02 Kafka fundamentals | IN PROGRESS (skeleton) | Isolated lab module/design added; producer/consumer, topic configuration and delivery/replay tests remain pending. |
+| 03 Payment and ledger | IN PROGRESS (skeleton) | Domain shapes and migration locations added; APIs, persistence, state transitions, idempotency and balanced posting remain unimplemented. |
+| 04 CDC and outbox | NOT STARTED | Logical replication, atomic outbox and CDC recovery tests. |
+| 05 Kafka Connect pipelines | NOT STARTED | Source/sink connectors, reporting and recovery tests. |
+| 06 Schema Registry and Avro | NOT STARTED | Contracts, compatibility gates and schema evolution. |
+| 07 Kafka Streams | NOT STARTED | Risk topology, event-time windows and state restoration. |
+| 08 Reliability and financial correctness | NOT STARTED | Inbox, idempotency, retries, DLQ and crash tests. |
+| 09 Administration and security | NOT STARTED | Three-broker resilience, TLS/SASL/ACL and failure drills. |
+| 10 MirrorMaker 2 migration | NOT STARTED | Two-cluster replication, fenced cutover, reconciliation and rollback. |
+| 11 Python automation | NOT STARTED | Inventory, bounded validation and reconciliation CLI. |
+| 12 Observability and incidents | NOT STARTED | Metrics, dashboards, alerts and runbooks. |
+| 13 Testing and resilience | NOT STARTED | Comprehensive suites and measured load/failure tests. |
+| 14 CI/CD and Kubernetes | NOT STARTED | Secure Maven pipelines and local Kubernetes deployment. |
+| 15 GCP laboratory | NOT STARTED (optional) | Cost-aware design and Terraform; no provisioning without permission. |
+| 16 Release and portfolio | NOT STARTED | Audit, fresh-clone verification and release documentation. |
+
+No numbered milestone has passed its full acceptance gate. The Connect/Registry services and empty Maven modules are foundation work, not completion of later milestones. Dependencies are sequential except optional milestone 15. Check off work only when completed and supported by evidence.
 
 ## 01 — Foundation
+
+Status: IN PROGRESS (PARTIAL); no full acceptance gate passed.
+
+Completed and verified:
+- [x] Maven reactor, Java 21, Spring Boot parent, JUnit, JaCoCo configuration, Checkstyle and Spotless; installed-Maven `clean verify` passed one unit and one packaging smoke test. JaCoCo reporting on production code remains unverified.
+- [x] Kafka KRaft, PostgreSQL and MySQL dev services passed initial health, database/Kafka smoke and restart-readiness checks.
+- [x] Connect and Registry started healthy; basic REST, plugin discovery and internal-topic listing passed. No connector or business data flow was tested.
+- [x] Private GitHub repository created; partial foundation commit `c037a3d` pushed. Later changes are not necessarily committed.
+
+Still open:
+- [x] Verify Maven wrapper Windows bootstrap and wrapper-based offline build in this workspace; earlier transient rename failure root cause remains unknown.
+- [ ] Validate wrapper and full setup from a fresh clone.
+- [ ] Complete image/worker compatibility review, profile-specific operations, port/resource/storage and security documentation; assess low C: disk capacity.
+- [ ] Complete foundation acceptance tests, including independently reproducible startup, broker metadata, database connectivity, restart, failure evidence and actual test reports. Do not treat packaging smoke as external integration testing.
+- [ ] Review remaining optional UI requirement and milestone completion gate; stop for review before milestone 02.
 - [ ] Document officially verified, compatible pinned versions in `docs/adr/0001-versions.md`.
 - [ ] Create Maven multi-module foundation, wrapper, dependency management, JUnit, JaCoCo, formatting and separate integration tests.
 - [ ] Configure Compose profiles, health checks, Kafka KRaft, PostgreSQL, MySQL, Connect, registry and optional UI; document ports, listeners, volumes, resources and credentials.
@@ -26,12 +70,16 @@ Each milestone below starts **NOT STARTED**. Dependencies are sequential except 
 - [ ] Complete milestone gate.
 
 ## 02 — Kafka fundamentals
+
+Status: IN PROGRESS (skeleton only). User requested a skeleton-first pass across milestones; full verification and acceptance gates remain open. The isolated `labs/kafka-fundamentals` Maven module includes a synthetic event record, intentionally non-operational producer/consumer entry points, configuration notes and an event unit test. No Kafka producer, consumer, topic setup or broker-backed test exists yet. `build.ps1 -o -pl labs/kafka-fundamentals -am test` exited 0 with one unit test passed; this does not verify Kafka behavior. `build.ps1 -o validate` exited 0 and included all seven reactor projects, including the new module. This validates the Maven structure and configured checks only, not Kafka behavior. The checklist below is preserved and remains unchecked until implemented and verified.
 - [ ] Build isolated synthetic JSON PaymentEvent producer/consumer and configure topics, producer reliability and consumer groups/offsets.
 - [ ] Demonstrate ordering, group distribution, rebalance, replay, duplicates and delivery guarantees.
 - [ ] Test 100 known IDs, key mapping, lag/restart, replay and broker failure with JUnit and Kafka Testcontainers.
 - [ ] Complete milestone gate.
 
 ## 03 — Payment and ledger microservices
+
+Status: IN PROGRESS (skeleton only). Added payment and ledger domain records/enums, planned Liquibase directories and basic enum tests. No application entry points, HTTP APIs, validation, database schema, transitions, idempotency or ledger posting are implemented. The first test invocation exited 1 because PowerShell split the unquoted module list; rerunning `build.ps1 -o -pl 'services/payment-service,services/ledger-service' -am test` exited 0 with one basic unit test in each module. This is not financial correctness or integration evidence. Existing checklist items remain open.
 - [ ] Build services, PostgreSQL migrations, validation, OpenAPI and synthetic fixtures.
 - [ ] Implement payment idempotency, state transitions, asynchronous completion and locally atomic balanced double-entry ledger; document balance limits and compensation.
 - [ ] Test validation, currency precision, key conflicts, concurrency, rollback, balance and invalid transitions.
@@ -134,4 +182,9 @@ Each milestone below starts **NOT STARTED**. Dependencies are sequential except 
 - 2026-12-16: User permitted use of existing Docker storage on C:. Added pinned Kafka 3.9.1 KRaft, PostgreSQL 17.5 and MySQL 8.4.5 dev profile with localhost ports, persistent named volumes and health checks, plus PowerShell start/stop/status/smoke commands. Connect/Registry and UI remain unimplemented; image compatibility is only partially documented.
 - Evidence: Compose `up -d --wait --wait-timeout 240` eventually reported all three services healthy after image download. The first smoke attempt found a MySQL command quoting error; corrected it. `lab.ps1 smoke` then exited 0: Kafka topic listing returned successfully and both SQL queries returned 1. `docker compose restart` exited 0 and a subsequent `up -d --wait --wait-timeout 120` exited 0 with all three healthy. This verifies readiness after restart, not persisted business data or a fresh clone. Containers are left running for inspection; `lab.ps1 stop` preserves volumes. Earlier foreground invocations timed out due to the tool's 30-second limit; background logs are under `.local`.
 - 2026-12-16: Debezium 3.2 documentation lists Kafka Connect 3.1+, PostgreSQL 17 and MySQL 8.4 as tested; Confluent 7.9 is mapped to Kafka 3.9. Added optional localhost-only Connect and Registry services. Compose configuration exited 0; startup exited 1 because the Debezium 3.2.7.Final image tag was not found. Quay's API confirmed an active 3.2 image; pinned its immutable manifest digest instead, with exact patch version still unverified. Registry is pinned to 7.9.4; startup and interoperability remain unverified. A second startup began pulling images, but after task resumption Docker Desktop's Linux engine was unavailable and the log ended during download without a recorded exit code. The current state of containers and images cannot be verified; API, plugin and health tests are BLOCKED until Docker is available. Wrapper bootstrap, fresh-clone verification and fuller failure tests remain open. No later milestone work.
-- Git publication: initialized a local main branch on user request. The guide's suggested GitHub URL returned `Repository not found` with noninteractive credentials, and the GitHub API reported invalid credentials; this can mean either a missing repository or insufficient access. No remote repository was created. Commit records the partial foundation, not milestone completion.
+- Git publication: initial GitHub authentication failed; after credentials were refreshed, private repository `srihari664/bankstream-kafka-platform` was created and partial foundation commit `c037a3d` was pushed to main.
+- Next foundation step: `docker version` and Compose `ps -a` returned exit 1 because Docker Desktop's Linux engine named pipe was unavailable; a subsequent Docker version check also exited 1. Connect/Registry runtime verification is BLOCKED until Docker Desktop is started. Current container state is unknown.
+- Wrapper investigation started: inspected `mvnw.cmd` installation and rename logic. A simple directory rename probe under `.local/rename-probe` passed; this does not reproduce or resolve the wrapper's earlier extracted-distribution rename failure. Wrapper remains BLOCKED pending a targeted reproduction and verified fix.
+- Profile operations: `lab.ps1` now accepts `-Profile connect`, checks both REST endpoints during smoke, and includes both profiles on non-destructive stop. `lab.ps1 smoke -Profile connect` exited 0 against the running five-service lab. Stop/start behavior after this script change has not yet been retested.
+- Wrapper retry: a fresh project-local `MAVEN_USER_HOME` bootstrapped Maven 3.9.9 with exit 0; `build.ps1` now uses `mvnw.cmd`. `build.ps1 -o clean verify` exited 0 with all six reactor modules successful. The earlier rename failure did not reproduce; its cause is unknown. Fresh-clone verification remains open.
+- Docker/Connect verification: `docker compose --profile dev --profile connect up -d --wait --wait-timeout 240` completed with exit 0. Kafka, PostgreSQL, MySQL, Connect and Schema Registry reported healthy. Connect REST reported worker Kafka version 4.0.0; PostgreSQL and MySQL Debezium plugins reported 3.2.4.Final. `curl.exe` to `/connectors` and Registry `/subjects` both returned `[]` and exit 0. Kafka topic listing returned exit 0 and showed `_schemas` plus the three Connect internal topics. No connector was registered and no CDC or schema serialization was tested. Logs are in `.local/connect-resume*.log`. C: free space was approximately 5.3 GiB after image pulls; monitor capacity before further downloads.
