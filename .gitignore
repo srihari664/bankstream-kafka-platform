@@ -1,0 +1,7 @@
+.local/
+**/target/
+.env
+*.log
+.idea/
+*.iml
+/Microsoft/

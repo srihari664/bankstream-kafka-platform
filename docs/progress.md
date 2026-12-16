@@ -1,0 +1,137 @@
+# BankStream milestone tracker
+
+The complete requirements and master test matrix are in `../BANKSTREAM_AGENT_BUILD_GUIDE.md`. Maven replaces Gradle throughout. Update this tracker after each completed step, including actual evidence and blockers; never treat skipped or blocked tests as passing.
+
+## Setup
+- [x] Create requested project directory structure.
+- [x] Copy guide and add agent instructions with Maven override.
+- [x] Create milestone tracker.
+- [x] Inspect OS, JDK, Maven, Docker/Compose, Git, Python, memory and disk without exposing secrets.
+- [ ] Verify and explain compatible versions with official evidence before milestone 01.
+
+## Completion gate for every milestone
+- [ ] Explain design, alternatives, files, risks and test plan before work.
+- [ ] Record actual commands, exit codes, expected and actual results, and sanitized evidence; distinguish PASS, FAIL, BLOCKED and SKIPPED.
+- [ ] Review security and failure recovery; record limitations, independent reproduction steps and teaching notes.
+- [ ] Update README and this tracker, propose a commit and stop for review. No commit, remote, push, release, paid service or cloud provisioning without explicit permission.
+
+Each milestone below starts **NOT STARTED**. Dependencies are sequential except optional milestone 15. Check off work only when completed and supported by evidence.
+
+## 01 — Foundation
+- [ ] Document officially verified, compatible pinned versions in `docs/adr/0001-versions.md`.
+- [ ] Create Maven multi-module foundation, wrapper, dependency management, JUnit, JaCoCo, formatting and separate integration tests.
+- [ ] Configure Compose profiles, health checks, Kafka KRaft, PostgreSQL, MySQL, Connect, registry and optional UI; document ports, listeners, volumes, resources and credentials.
+- [ ] Provide start, stop, status and smoke scripts; implement no business logic.
+- [ ] Test prerequisites, Maven projects and clean build, Compose configuration and dev startup, broker metadata, database connectivity, readiness, clean restart and fresh-clone instructions.
+- [ ] Complete milestone gate.
+
+## 02 — Kafka fundamentals
+- [ ] Build isolated synthetic JSON PaymentEvent producer/consumer and configure topics, producer reliability and consumer groups/offsets.
+- [ ] Demonstrate ordering, group distribution, rebalance, replay, duplicates and delivery guarantees.
+- [ ] Test 100 known IDs, key mapping, lag/restart, replay and broker failure with JUnit and Kafka Testcontainers.
+- [ ] Complete milestone gate.
+
+## 03 — Payment and ledger microservices
+- [ ] Build services, PostgreSQL migrations, validation, OpenAPI and synthetic fixtures.
+- [ ] Implement payment idempotency, state transitions, asynchronous completion and locally atomic balanced double-entry ledger; document balance limits and compensation.
+- [ ] Test validation, currency precision, key conflicts, concurrency, rollback, balance and invalid transitions.
+- [ ] Complete milestone gate.
+
+## 04 — Debezium CDC and transactional outbox
+- [ ] Configure logical replication, Debezium, atomic payment/outbox writes and Outbox Event Router; isolate the earlier demo.
+- [ ] Add PostgreSQL raw CDC and MySQL binlog labs, safe registration/retention, least privilege and snapshot, offset, WAL and tombstone documentation.
+- [ ] Test insert/update/delete, rollback, committed events, connector/Kafka outages and restart; verify one financial effect after milestone 08.
+- [ ] Complete milestone gate.
+
+## 05 — Kafka Connect distributed source/sink
+- [ ] Configure distributed workers, persistent internal topics, pinned plugins and converters; document plugin licenses.
+- [ ] Implement MySQL reporting sink with explicit transformation, keys, upsert/delete and visible errors; provide safe connector operations.
+- [ ] Test replication, duplicates, invalid records, database outage, restart, offsets and row/key reconciliation.
+- [ ] Complete milestone gate.
+
+## 06 — Schema Registry and Avro
+- [ ] Define required event contracts, subject strategy, serialization, outbox encoding and JSON-to-Avro migration.
+- [ ] Demonstrate compatibility modes and add CI compatibility checks.
+- [ ] Test schema evolution, reader/writer combinations, registry API, schema IDs and cross-cluster resolution.
+- [ ] Complete milestone gate.
+
+## 07 — Kafka Streams
+- [ ] Build synthetic risk topology with stream-table enrichment, grouping, windows, event time, grace, stable keys and currency separation.
+- [ ] Configure state stores, restoration and supported exactly-once processing; document side-effect and duplicate boundaries.
+- [ ] Test joins, missing references, window boundaries, lateness, duplicates, restoration and broker-backed transactions.
+- [ ] Complete milestone gate.
+
+## 08 — Reliability, concurrency and financial correctness
+- [ ] Implement transactional inbox/idempotent ledger processing and acknowledge offsets only after database commit.
+- [ ] Add conflict-safe inserts, optimistic locking, bounded retry, DLQ, alerting, replay and crash failpoint; document ordering and guarantee boundaries.
+- [ ] Test duplicates, crash/restart, outage, lock conflict, invalid events, DLQ replay, old events and concurrency; assert financial and offset invariants.
+- [ ] Complete milestone gate.
+
+## 09 — Kafka administration and security
+- [ ] Add three-broker resilience profile, replication/ISR requirements and administration scripts.
+- [ ] Add separate TLS/SASL/SCRAM/ACL lab without committing private keys; document capacity, rotation and ordering implications.
+- [ ] Test broker/quorum failure, recovery, ISR, lag, group changes, partition increases, unauthorized access and controlled disk limits.
+- [ ] Complete milestone gate.
+
+## 10 — MirrorMaker 2 cluster migration
+- [ ] Configure isolated clusters and applicable source, checkpoint and heartbeat connectors; document naming, ACL/config limits and offset translation.
+- [ ] Inventory migration dependencies and generate continuous synthetic workload.
+- [ ] Design and rehearse fenced cutover, partition boundaries, translated positions, validation and rollback; address Streams, Connect, registry and split-brain.
+- [ ] Test replication, failures, schema resolution, duplicates, cutover and rollback; compare IDs, hashes, positions and financial totals; record measured RPO/RTO.
+- [ ] Complete milestone gate.
+
+## 11 — Python migration automation
+- [ ] Build pinned CLI for inventory, preflight, generation, bounded reads, canonical hashes, duplicate detection and reconciliation.
+- [ ] Add boundaries, deadlines, resumability, JSON/CSV reports, redaction and read-only defaults; require explicit confirmation for isolated state changes.
+- [ ] Test matching and missing/extra/changed/duplicate/currency fixtures, unreadable partitions, timeouts and repeatability.
+- [ ] Complete milestone gate.
+
+## 12 — Observability and incidents
+- [ ] Configure metrics, redacted structured logs, dashboards, synthetic SLOs and alert thresholds.
+- [ ] Write incident runbooks for lag, outages, CDC/WAL, schemas, poison records, locking, DLQ and migration.
+- [ ] Exercise load, outages, poison records, alerts, metrics and payment tracing; record real evidence only.
+- [ ] Complete milestone gate.
+
+## 13 — Testing and resilience
+- [ ] Consolidate unit, integration, contract, API, end-to-end, concurrency, load and failure suites with isolated commands and cleanup.
+- [ ] Execute applicable master test matrix cases with deterministic fixtures and expected/actual evidence.
+- [ ] Measure load and recovery with hardware, throughput, latency, lag, resource use, correctness and limitations; do not fabricate results.
+- [ ] Complete milestone gate.
+
+## 14 — CI/CD and Kubernetes
+- [ ] Create pinned, least-privilege GitHub and GitLab Maven pipelines with schema gates, scans, SBOM, artifact and deployment validation.
+- [ ] Add Kubernetes manifests, resource/probe/network controls and optional supported Kafka operator lab.
+- [ ] Test pipeline failure gates, scans, local rollout, readiness, pod recovery and compatible rollback/reconciliation.
+- [ ] Complete milestone gate.
+
+## 15 — GCP laboratory (optional)
+- [ ] Design cost-aware architecture; verify compatibility and document budgets, IAM, networking, costs and teardown.
+- [ ] Implement Terraform and run formatting, initialization and validation; plan only with authorized credentials.
+- [ ] Only if explicitly approved, deploy, test and verify teardown and billing resources.
+- [ ] Complete milestone gate.
+
+## 16 — GitHub release and portfolio
+- [ ] Audit functionality, security, reproducibility, documentation and history for secrets or proprietary material.
+- [ ] Complete README, architecture, contracts, topics, schemas, runbooks, evidence, limitations, demo, interview notes and release notes.
+- [ ] Verify fresh-clone startup, tests, reconciliation and teardown; check CI and links.
+- [ ] Obtain explicit permission before push or release; do not claim production certification.
+- [ ] Complete milestone gate.
+
+## Evidence and findings
+- 2026-12-16: Project structure, copied guide, instructions and tracker created. No build, infrastructure or milestone acceptance tests have been run.
+- 2026-12-16: Environment inspection: Windows; Java 21.0.5; Maven 3.9.9; Docker 29.7.2, Compose 5.5.1 and server 29.7.2; Git 2.47.1; Python 3.13.1; approximately 15.9 GiB RAM and 290 GiB free on D:. Tools are installed on C: and are used read-only. The target is not a Git repository; `git status --short --branch` returned exit code 128 (not a repository). No hooks were changed.
+- Milestone 01 status: BLOCKED pending confirmation that Docker Desktop image/volume storage and any temporary/cache paths can be kept inside the requested project directory. Docker reports Linux root `/var/lib/docker`, which does not establish its Windows backing-file location. No images were pulled or containers started. A Docker Desktop storage relocation would affect other projects and must not be made implicitly.
+- Initial design: Maven reactor with project-local repository and temporary directories, JUnit, JaCoCo, formatting and separate integration tests; Compose with isolated profiles and localhost ports. Alternative: host-installed Maven versus wrapper; either still requires project-local cache/temp configuration. Risks: downloads, Docker backing storage, service compatibility and available resources. Planned validation: Maven reactor/build/unit/integration commands and Compose config/start/health/restart checks, only after storage is verified. Actual commands and status must be recorded when run.
+- Official Spring Boot documentation lists 3.5.16 as a stable 3.x release: https://docs.spring.io/spring-boot/system-requirements.html. This does not establish support status or full Kafka/Connect/Registry compatibility; version selection remains open.
+- Open: complete compatibility verification, project-local storage controls, milestone 01 implementation and acceptance tests. Empty directories are not preserved by Git without tracked content.
+- 2026-12-16: Milestone 01 PARTIAL. Created Maven reactor for five service/shared modules, Java 21 JUnit smoke test, project-local Windows build launcher, `.gitignore`, partial version ADR and README. Boot 3.5.16, JaCoCo 0.8.13; no business logic. Maven wrapper, formatting, actual integration tests, Compose, scripts and full version compatibility are still outstanding, so the milestone checkboxes remain open.
+- Build evidence: initial `build.ps1 clean verify` failed before Maven because `$home` conflicted with PowerShell's read-only variable; renamed it. Subsequent online run exceeded the tool's 30-second limit while downloading; an immediate offline attempt failed with missing plugin artifacts (exit 1). A later online run logged BUILD SUCCESS. Final `build.ps1 -o clean verify` exited 0: six reactor projects built, one JUnit test passed, zero failures/errors/skips. Failsafe reported no integration tests; JaCoCo has no production classes to report. Full reports and cache are under `.local` and module `target` directories; no container tests were run.
+- Storage limitation: `build.ps1` redirects Maven repository, JVM home and temp to `.local` under the project. Existing Java/Maven installations and global system configuration are outside the project; the script cannot guarantee that Windows or third-party software never writes elsewhere. Docker Desktop storage remains unverified. No Docker storage setting or Git hook was changed.
+- 2026-12-16: Added Maven Checkstyle Plugin 3.6.0 with a limited whitespace/import policy and a Failsafe packaging integration smoke test. `build.ps1 -o clean verify` exited 0: Checkstyle reported zero violations; one unit test and one packaging integration test passed with zero failures, errors or skips. This test verifies the built JAR, not external service integration. Reports are in `shared/event-contracts/target/surefire-reports` and `shared/event-contracts/target/failsafe-reports`. Checkstyle is not an automatic formatter; the wrapper and formatter remain outstanding.
+- 2026-12-16: Docker backing disk found at `C:\Users\Admin\AppData\Local\Docker\wsl\disk\docker_data.vhdx`; running images would conflict with the strict project-only storage requirement. No settings, images or containers changed. Relocation affects shared Docker data and is not performed implicitly.
+- Added Maven wrapper 3.3.4 / Maven 3.9.9 with pinned SHA-256; the distribution SHA-512 matches Apache's published archive checksum. Windows wrapper bootstrap failed twice with access denied when renaming the extracted temporary directory; wrapper remains BLOCKED and build.ps1 uses installed Maven. No system permissions or hooks were changed.
+- Added Spotless 2.43.0 and Google Java Format 1.22.0. `build.ps1 spotless:apply` reported BUILD SUCCESS; `build.ps1 -o clean verify` exited 0 with Checkstyle clean, one unit test and one packaging smoke integration test passed. Service integration and JaCoCo coverage remain untested.
+- 2026-12-16: User permitted use of existing Docker storage on C:. Added pinned Kafka 3.9.1 KRaft, PostgreSQL 17.5 and MySQL 8.4.5 dev profile with localhost ports, persistent named volumes and health checks, plus PowerShell start/stop/status/smoke commands. Connect/Registry and UI remain unimplemented; image compatibility is only partially documented.
+- Evidence: Compose `up -d --wait --wait-timeout 240` eventually reported all three services healthy after image download. The first smoke attempt found a MySQL command quoting error; corrected it. `lab.ps1 smoke` then exited 0: Kafka topic listing returned successfully and both SQL queries returned 1. `docker compose restart` exited 0 and a subsequent `up -d --wait --wait-timeout 120` exited 0 with all three healthy. This verifies readiness after restart, not persisted business data or a fresh clone. Containers are left running for inspection; `lab.ps1 stop` preserves volumes. Earlier foreground invocations timed out due to the tool's 30-second limit; background logs are under `.local`.
+- 2026-12-16: Debezium 3.2 documentation lists Kafka Connect 3.1+, PostgreSQL 17 and MySQL 8.4 as tested; Confluent 7.9 is mapped to Kafka 3.9. Added optional localhost-only Connect and Registry services. Compose configuration exited 0; startup exited 1 because the Debezium 3.2.7.Final image tag was not found. Quay's API confirmed an active 3.2 image; pinned its immutable manifest digest instead, with exact patch version still unverified. Registry is pinned to 7.9.4; startup and interoperability remain unverified. A second startup began pulling images, but after task resumption Docker Desktop's Linux engine was unavailable and the log ended during download without a recorded exit code. The current state of containers and images cannot be verified; API, plugin and health tests are BLOCKED until Docker is available. Wrapper bootstrap, fresh-clone verification and fuller failure tests remain open. No later milestone work.
+- Git publication: initialized a local main branch on user request. The guide's suggested GitHub URL returned `Repository not found` with noninteractive credentials, and the GitHub API reported invalid credentials; this can mean either a missing repository or insufficient access. No remote repository was created. Commit records the partial foundation, not milestone completion.
